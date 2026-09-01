@@ -1,8 +1,6 @@
-# Sharing Specify7 Multimedia Assets with IIIF
-
 This document describes an implementation pattern for publishing multimedia assets from internally hosted Specify7 collection databases through public IIIF endpoints. Specify7 remains the collection-management system and source of record. Public access is provided by a separate image and manifest infrastructure built around Darwin Core Archive exports, a normalization ETL, generated IIIF Presentation 3 manifests and Cantaloupe image server.
 
-Specify7 stores collection records and associated image attachments inside internally managed collection databases and attachment folders. The public service layer does not expose the Specify7 application directly. Instead, selected public attachments are described in Darwin Core Archive exports and served through an IIIF-compatible asset service at `https://assets.nrm.se/`.
+Specify7 stores collection records and associated image attachments inside internally managed collection databases and attachment folders. The public service layer does not expose the Specify7 application directly. Instead, selected public attachments are described in Darwin Core Archive exports and served through an IIIF-compatible asset service at  [https://assets.nrm.se/](https://assets.nrm.se/).
 
 This design uses standards familiar to biodiversity informatics and digital collections:
 
@@ -207,14 +205,5 @@ The current architecture is functional and standards-aligned. Long-term reliabil
 - A publication checklist for restricted, sensitive, or embargoed media.
 - Optional collection-level IIIF Collections in addition to per-object manifests.
 
-## Future Work
-
-A more tightly integrated future approach would be to generate IIIF manifests from within Specify7 itself, using Specify7 app resources, stored queries, and attachment metadata. That option is assessed separately in [Specify7-native-IIIF-manifest-generation-proposal.md](Specify7-native-IIIF-manifest-generation-proposal.md). The short conclusion is that the idea is feasible, but should be implemented as asynchronous cached publication rather than synchronous manifest generation during record editing.
-
-## Conclusion
-
-This implementation provides a pragmatic way to publish internally managed Specify7 images as FAIR digital assets. Darwin Core Archive exports carry both occurrence data and multimedia access points; the ETL produces stable normalized inputs; the manifest generator creates object-level IIIF Presentation resources; Cantaloupe serves Image API requests; and nginx exposes manifests, viewers, TLS, CORS, and proxy routing.
-
-The architecture works because it builds on existing institutional systems. Collection staff continue to manage records and attachments in Specify7, while scheduled exports and downstream automation turn selected public assets into standards-based resources. External users receive interoperable image services, manifests, and viewer links without direct access to the internal collection-management system.
 
 
